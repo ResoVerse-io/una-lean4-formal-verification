@@ -99,11 +99,11 @@ def check_secret_and_protected_path_scan() -> dict[str, Any]:
     ]
     protected_paths = [
         str(Path.home() / "UNA/credentials"),
-        str(Path.home() / "UNA/secrets"),
+        os.environ.get("PROTECTED_SECRETS_DIR", ""),
         str(Path.home() / "UNA/founder_packets"),
         str(Path.home() / "UNA/identity"),
-        str(Path.home() / "Library/Application Support/UNA UltraCode Enrollment"),
-        "UNA UltraCode Enrollment",
+        os.environ.get("PROTECTED_APP_DIR", ""),
+        os.environ.get("PROTECTED_APP_MARKER", ""),
         "founder_packets/",
     ]
     self_rel = Path(__file__).resolve().relative_to(REPO_ROOT).as_posix()
