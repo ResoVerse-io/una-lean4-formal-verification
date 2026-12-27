@@ -1,4 +1,3 @@
-import os
 #!/usr/bin/env python3
 """UNA-1 Dreamer + Checker + Lean 4 Existence (∃) Counterexample Hunter & Blowup Profile Auditor (V0.1).
 
@@ -34,6 +33,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path

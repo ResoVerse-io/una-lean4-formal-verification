@@ -1,4 +1,3 @@
-import os
 #!/usr/bin/env python3
 """Millennium Sub-Lemma & Counterexample Explorer V0.1 for UNA-1.
 
@@ -54,6 +53,7 @@ import cmath
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import sys
 from typing import Any

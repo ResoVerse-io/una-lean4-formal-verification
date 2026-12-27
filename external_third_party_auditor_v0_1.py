@@ -1,4 +1,3 @@
-import os
 #!/usr/bin/env python3
 """Independent Zero-UNA-Dependency External Auditor (V0.1).
 
@@ -18,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
