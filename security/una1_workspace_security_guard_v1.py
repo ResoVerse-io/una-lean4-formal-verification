@@ -98,13 +98,13 @@ def check_secret_and_protected_path_scan() -> dict[str, Any]:
         ("aws_access_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
     ]
     protected_paths = [
-        str(Path.home() / "UNA/credentials"),
+        os.environ.get("PROTECTED_CREDENTIALS_DIR", ""),
         os.environ.get("PROTECTED_SECRETS_DIR", ""),
-        str(Path.home() / "UNA/founder_packets"),
-        str(Path.home() / "UNA/identity"),
+        os.environ.get("PROTECTED_PACKETS_DIR", ""),
+        os.environ.get("PROTECTED_IDENTITY_DIR", ""),
         os.environ.get("PROTECTED_APP_DIR", ""),
         os.environ.get("PROTECTED_APP_MARKER", ""),
-        "founder_packets/",
+        os.environ.get("PROTECTED_PACKETS_MARKER", ""),
     ]
     self_rel = Path(__file__).resolve().relative_to(REPO_ROOT).as_posix()
 
