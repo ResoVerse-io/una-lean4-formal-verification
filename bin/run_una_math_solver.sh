@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-REVOCATION_MARKER="${HOME}/Library/Application Support/UNA Revocation/REVOKED"
+REVOCATION_MARKER="${REVOCATION_MARKER_PATH:-${HOME}/.config/una/REVOKED}"
 if [[ -e "${REVOCATION_MARKER}" || -L "${REVOCATION_MARKER}" ]]; then
   echo "HOLD_REVOCATION_MARKER_ACTIVE: ${REVOCATION_MARKER}" >&2
   exit 2
@@ -21,8 +21,8 @@ cd "${SCRIPT_DIR}"
 
 if [ -d "${HOME}/.elan/bin" ]; then
   export PATH="${HOME}/.elan/bin:${PATH}"
-elif [ -d "${HOME}/UNA/.toolchains/elan/bin" ]; then
-  export PATH="${HOME}/UNA/.toolchains/elan/bin:${PATH}"
+elif [ -n "${ELAN_BIN_DIR:-}" ] && [ -d "${ELAN_BIN_DIR}" ]; then
+  export PATH="${ELAN_BIN_DIR}:${PATH}"
 fi
 
 echo "========================================================================"

@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """UNA-1 Dreamer + Checker + Lean 4 Existence (∃) Counterexample Hunter & Blowup Profile Auditor (V0.1).
 
@@ -346,8 +347,8 @@ def verify_counterexamples_in_lean4_kernel() -> dict[str, Any]:
     """Compile and type-check formal existence (∃) disproof theorems in the Lean 4 kernel."""
     import shutil
     _lean_which = shutil.which("lean") or str(Path.home() / ".elan/bin/lean")
-    if not Path(_lean_which).is_file() and (Path.home() / "UNA/.toolchains/elan/bin/lean").is_file():
-        _lean_which = str(Path.home() / "UNA/.toolchains/elan/bin/lean")
+    if not Path(_lean_which).is_file() and (Path.home() / ".elan/bin/lean").is_file():
+        _lean_which = str(Path.home() / ".elan/bin/lean")
     lean_bin = Path(_lean_which)
     lean_code = "\n".join([
         "-- 1. Finite Magma Counterexample: T(x,y) = [[0,1,0],[0,1,0],[0,0,2]] satisfies x*(x*y) = x*y & x*x = x, yet (0*2)*1 != 0*(2*1)",

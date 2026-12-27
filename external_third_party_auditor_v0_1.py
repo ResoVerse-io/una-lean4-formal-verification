@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Independent Zero-UNA-Dependency External Auditor (V0.1).
 
@@ -32,8 +33,9 @@ from sympy.logic.inference import satisfiable
 
 CANDIDATE_DIR = Path(__file__).resolve().parent
 _lean_which = __import__("shutil").which("lean") or str(Path.home() / ".elan/bin/lean")
-if not Path(_lean_which).is_file() and (Path.home() / "UNA/.toolchains/elan/bin/lean").is_file():
-    _lean_which = str(Path.home() / "UNA/.toolchains/elan/bin/lean")
+_lean_fallback = os.environ.get("LEAN_BIN") or str(Path.home() / ".elan/bin/lean")
+if not Path(_lean_which).is_file() and Path(_lean_fallback).is_file():
+    _lean_which = _lean_fallback
 LEAN_BIN = Path(_lean_which)
 LEAN_PROOF_FILE = CANDIDATE_DIR / "Una1Formal" / "Solution.lean"
 

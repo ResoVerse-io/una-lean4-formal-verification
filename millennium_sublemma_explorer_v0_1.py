@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Millennium Sub-Lemma & Counterexample Explorer V0.1 for UNA-1.
 
@@ -561,8 +562,8 @@ def verify_3engine_independent_cross_check() -> dict[str, Any]:
     sympy_unsat_cube_verified = satisfiable(unsat_cube_expr) is False
 
     _lean_which = __import__("shutil").which("lean") or str(Path.home() / ".elan/bin/lean")
-    if not Path(_lean_which).is_file() and (Path.home() / "UNA/.toolchains/elan/bin/lean").is_file():
-        _lean_which = str(Path.home() / "UNA/.toolchains/elan/bin/lean")
+    if not Path(_lean_which).is_file() and (Path.home() / ".elan/bin/lean").is_file():
+        _lean_which = str(Path.home() / ".elan/bin/lean")
     lean_bin = Path(_lean_which)
     lean_code = "\n".join(
         [

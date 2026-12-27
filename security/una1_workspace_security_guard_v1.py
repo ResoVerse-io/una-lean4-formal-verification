@@ -29,8 +29,9 @@ SECURITY_DIR = Path(__file__).resolve().parent
 MANIFEST_PATH = SECURITY_DIR / "WORKSPACE_CUSTODY_AND_PREIMAGE_MANIFEST_V1.json"
 REVOCATION_MARKER = Path(os.environ.get("REVOCATION_MARKER", str(Path.home() / "Library/Application Support/UNA Revocation/REVOKED")))
 _lean_which = shutil.which("lean") or str(Path.home() / ".elan/bin/lean")
-if not Path(_lean_which).is_file() and (Path.home() / "UNA/.toolchains/elan/bin/lean").is_file():
-    _lean_which = str(Path.home() / "UNA/.toolchains/elan/bin/lean")
+_lean_fallback = os.environ.get("LEAN_BIN") or str(Path.home() / ".elan/bin/lean")
+if not Path(_lean_which).is_file() and Path(_lean_fallback).is_file():
+    _lean_which = _lean_fallback
 LEAN_BIN = Path(_lean_which)
 
 SOLUTION_LEAN_FILES = (

@@ -31,3 +31,7 @@ pitches/
 *.draft
 *.bak
 *.swp
+
+# Local CLO governance files
+.clo_audit.jsonl
+ip_classification_registry.json
