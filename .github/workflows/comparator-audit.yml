@@ -48,7 +48,7 @@ jobs:
           path: |
             .lake/packages
             .lake/build
-          key: lake-${{ runner.os }}-${{ matrix.toolchain }}-${{ hashFiles("lake-manifest.json", "lean-toolchain") }}
+          key: lake-${{ runner.os }}-${{ matrix.toolchain }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
           restore-keys: |
             lake-${{ runner.os }}-${{ matrix.toolchain }}-
 
