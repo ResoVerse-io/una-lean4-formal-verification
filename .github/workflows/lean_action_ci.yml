@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Run Official Lean 4 Action (lake build & ComparatorAudit)
         uses: leanprover/lean-action@v1
@@ -20,7 +20,7 @@ jobs:
           auto-config: true
 
       - name: Set up Python 3.12 for SymPy + mpmath Cross-Check
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
