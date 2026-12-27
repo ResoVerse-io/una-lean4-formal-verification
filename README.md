@@ -124,3 +124,41 @@ All code, schemas, identifiers, and documentation in this repository adhere to s
 * **Lineage & Proof Attestation:** `cryptographic_provenance_attestation` (`Lean.collectAxioms == []` + SHA-256 receipts)
 * **Abstention Hold:** `fail_closed_abstention_gate` (`unproved_millennium_breakthrough_claimed = false`)
 * **Rational & Spectral Verification:** `exact_rational_arithmetic_verifier` / `spectral_boundary_attenuation`
+
+## Reproducible Verification (Under 60 Seconds)
+
+Every theorem in this repository is audited by `Una1Formal/ComparatorAudit.lean` against a SHA-256-pinned challenge specification (`cInfo.type == sInfo.type`) with strict zero-axiom hygiene (`SolutionAxioms = []`).
+
+### Prerequisites
+- [elan](https://github.com/leanprover/elan) (Lean 4 toolchain manager)
+- `sha256sum` (or `shasum -a 256` on macOS)
+
+### 1. Verify Pinned Challenge Hash & Run Full Audit
+```bash
+git clone https://github.com/ResoVerse-io/una-lean4-formal-verification.git
+cd una-lean4-formal-verification
+
+# Confirm the challenge specification has not drifted
+echo "ff3e2ea45dfdb5caa5081a082244d349c79a2ec1699b334c631e084a337b3fda  Una1Formal/Challenge.lean" | sha256sum -c -
+
+# Run the full 26-theorem type-equality & zero-axiom audit (< 5s on clean cache)
+lake build Una1Formal.ComparatorAudit
+```
+
+Expected output:
+```text
+PASS_ALL_26_THEOREMS_TYPE_MATCHED_AND_ZERO_AXIOM_VERIFIED
+```
+
+### 2. Verify Fail-Closed Rejection (Negative Tests)
+Confirm that `ComparatorAudit.lean` actively rejects reward-hacking attempts (`sorryAx`, weakened theorem signatures, and unverified axioms):
+
+```bash
+bash tests/run_negative_tests.sh
+```
+
+| Test Case | Injected Violation | Expected Result |
+| :--- | :--- | :--- |
+| `tests/negative/SorryAxiom.lean` | Placeholder `sorryAx` | **REJECTED** (non-zero exit) |
+| `tests/negative/TypeMismatch.lean` | Weakened `sInfo.type != cInfo.type` | **REJECTED** (non-zero exit) |
+| `tests/negative/CustomAxiom.lean` | Unproved custom `axiom` | **REJECTED** (non-zero exit) |
