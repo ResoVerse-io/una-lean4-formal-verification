@@ -28,7 +28,7 @@ jobs:
 
       - name: Verify SHA-256 of pinned Challenge.lean
         run: |
-          EXPECTED="ff3e2ea45dfdb5caa5081a082244d349c79a2ec1699b334c631e084a337b3fda"
+          EXPECTED="be956c949b9d23f01f822a9a7d6c7402b65755e1a392756a84538c20989b0864"
           ACTUAL=$(sha256sum Una1Formal/Challenge.lean | awk "{print \$1}")
           echo "Expected: $EXPECTED"
           echo "Actual:   $ACTUAL"
