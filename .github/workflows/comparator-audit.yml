@@ -42,6 +42,13 @@ jobs:
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain "${{ matrix.toolchain }}"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+      # elan prefers the repository's lean-toolchain file over its default
+      # toolchain, so without this every matrix job would test the same version.
+      - name: Select the matrix toolchain
+        run: |
+          echo "${{ matrix.toolchain }}" > lean-toolchain
+          lean --version
+
       - name: Cache Lake packages & build artifacts
         uses: actions/cache@v5
         with:
