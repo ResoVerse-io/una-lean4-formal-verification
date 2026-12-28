@@ -139,7 +139,7 @@ git clone https://github.com/ResoVerse-io/una-lean4-formal-verification.git
 cd una-lean4-formal-verification
 
 # Confirm the challenge specification has not drifted
-echo "ff3e2ea45dfdb5caa5081a082244d349c79a2ec1699b334c631e084a337b3fda  Una1Formal/Challenge.lean" | sha256sum -c -
+echo "be956c949b9d23f01f822a9a7d6c7402b65755e1a392756a84538c20989b0864  Una1Formal/Challenge.lean" | sha256sum -c -
 
 # Run the full 26-theorem type-equality & zero-axiom audit (< 5s on clean cache)
 lake build Una1Formal.ComparatorAudit
